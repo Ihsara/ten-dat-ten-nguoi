@@ -1,0 +1,174 @@
+@font-face {
+  font-family: "Noto Sans";
+  src: url("fonts/NotoSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --page: #ffffff;
+  --panel: #f1f4f6;
+  --land: #dfe4e8;
+  --small-land: #a9b6c1;
+  --ink: #17212b;
+  --quiet: #46525e;
+  --link: #1b3fb0;
+  --rule: #c3ccd3;
+  /* One hue for each word; darker where its share is larger. */
+  --ea-1: #7f9cf0;
+  --ea-2: #4a6fe0;
+  --ea-3: #2145ba;
+  --dak-1: #ea8650;
+  --dak-2: #cf5019;
+  --dak-3: #9a320a;
+  --side: clamp(20px, 3.4vw, 48px);
+  --bar: 56px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 18px/1.6 "Noto Sans", sans-serif;
+  font-kerning: normal;
+}
+
+main { max-width: 1440px; margin: 0 auto; padding: 0 var(--side) 96px; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: 0.18em; }
+main a { padding: 4px 0; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+
+h1, h2, h3 { font-weight: 800; line-height: 1.25; margin: 0; }
+h1 { font-size: clamp(30px, 8.2vw, 46px); letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 30px; margin: 0 0 0.7em; }
+h3 { font-size: 22px; }
+
+[data-place] { scroll-margin-top: calc(var(--bar) + 16px); }
+[data-source] { scroll-margin-top: calc(var(--bar) + 16px); }
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--bar);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 6px var(--side);
+  background: var(--page);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.bar span { font-weight: 700; }
+.bar a { padding: 8px 0; text-align: right; }
+
+/* The opening: headline, then the map at once; the map fills the screen's width. */
+.opening { display: grid; }
+.opening h1 { padding: 12px 0 20px; }
+.map { margin: 0 calc(-1 * var(--side)); background: var(--panel); overflow: hidden; }
+.map svg { display: block; width: 100%; max-height: max(560px, 84vh); overflow: visible; }
+.lead { max-width: 62ch; padding-top: 24px; }
+
+#hero text { font-weight: 800; }
+.land { fill: var(--land); }
+.small-land { fill: var(--small-land); }
+.ea-1 { fill: var(--ea-1); background: var(--ea-1); }
+.ea-2 { fill: var(--ea-2); background: var(--ea-2); }
+.ea-3 { fill: var(--ea-3); background: var(--ea-3); }
+.dak-1 { fill: var(--dak-1); background: var(--dak-1); }
+.dak-2 { fill: var(--dak-2); background: var(--dak-2); }
+.dak-3 { fill: var(--dak-3); background: var(--dak-3); }
+.province { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; }
+.giant { fill: #ffffff; text-anchor: middle; letter-spacing: -0.02em; }
+.ink { fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--panel); stroke-width: 4; stroke-linejoin: round; }
+.province-name { fill: var(--ink); }
+
+.key { font-size: 15px; line-height: 1.5; color: var(--quiet); margin: 24px 0 0; max-width: 62ch; }
+.key p { margin-bottom: 0.6em; }
+.key .region { color: var(--ink); font-size: 18px; font-weight: 700; margin-bottom: 0; }
+.key .caption { color: var(--ink); }
+.key ul { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 0 0 0.6em; padding: 0; color: var(--ink); font-weight: 700; }
+.key li { display: flex; align-items: center; }
+.key i { display: inline-block; width: 26px; height: 18px; }
+.key li i:last-of-type { margin-right: 8px; }
+.key .both { vertical-align: -3px; margin-right: 8px; background: repeating-linear-gradient(135deg, var(--ea-1) 0 5px, var(--dak-1) 5px 10px); }
+.key .plain { background: var(--land); vertical-align: -3px; margin-right: 8px; }
+
+.credit { font-size: 13px; line-height: 1.4; margin: 0; color: var(--quiet); }
+.credit a { color: var(--quiet); }
+.map .credit { position: relative; padding: 6px var(--side); }
+aside .credit { margin-bottom: 10px; }
+
+.chapter { margin-top: 56px; }
+.prose { max-width: 62ch; }
+.prose section + section { margin-top: 56px; }
+.count { font-size: 26px; font-weight: 700; line-height: 1.42; text-wrap: balance; }
+aside { max-width: 420px; margin-top: 40px; font-size: 15px; line-height: 1.5; color: var(--quiet); }
+aside svg { display: block; width: 100%; margin-bottom: 8px; }
+aside text { font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.here { fill: none; stroke: var(--ink); stroke-width: 3; }
+.inset { fill: none; stroke: var(--quiet); stroke-width: 1.2; }
+.island { fill: var(--ink); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+aside .here-name { text-anchor: end; }
+
+main > section:not(.opening) { margin-top: 88px; }
+
+/* The 54: one width and one size for all, with a rule between. */
+article { border-top: 1px solid var(--rule); padding: 22px 0 14px; }
+article h3 { margin-bottom: 8px; }
+article p { margin-bottom: 0.5em; max-width: 62ch; }
+.src { font-size: 15px; font-weight: 400; color: var(--quiet); }
+/* Each number has a box of at least 24 x 24 px to hit, with its comma inside. */
+.src a { color: var(--quiet); display: inline-block; min-width: 24px; padding: 0 4px 0 0; line-height: 24px; text-decoration: none; }
+.src u { color: var(--link); text-underline-offset: 0.18em; }
+.name { white-space: nowrap; }
+
+ol { padding-left: 1.9em; margin: 0; }
+li[data-source] { margin-bottom: 0.9em; overflow-wrap: anywhere; font-size: 16px; }
+
+@media (min-width: 860px) {
+  .chapter { display: grid; grid-template-columns: minmax(0, 62ch) minmax(300px, 420px); justify-content: space-between; gap: 72px; }
+  aside { margin-top: 0; }
+  article { display: grid; grid-template-columns: 240px minmax(0, 62ch); gap: 40px; }
+  article h3 { margin: 0; }
+}
+
+/* A small laptop: the headline and the whole map on the first screen. */
+@media (min-width: 860px) and (max-width: 1399px) and (max-height: 900px) {
+  .opening h1 { padding: 4px 0 12px; }
+  .map svg { max-height: max(440px, calc(100vh - 220px)); }
+}
+
+/* Wide screens: the text stands on the map, in the empty land to the west. */
+@media (min-width: 1400px) {
+  .opening { background: var(--panel); grid-template: auto 1fr auto / 100%; min-height: 740px; overflow: hidden; }
+  .opening h1, .lead { position: relative; width: clamp(420px, calc(100% - 760px), 560px); margin-left: 36px; }
+  .opening h1 { grid-area: 1 / 1; padding: 28px 0 0; }
+  .map { grid-area: 1 / 1 / 4 / 2; margin: 0; position: relative; background: none; overflow: visible; }
+  .map svg { position: absolute; right: 0; top: 0; width: auto; height: 100%; max-height: none; }
+  .map .credit { position: absolute; right: 0; bottom: 0; width: 190px; padding: 0 16px 12px 0; }
+  .lead { grid-area: 2 / 1; padding: 14px 0; font-size: 17px; line-height: 1.55; }
+  .lead p:last-child { margin-bottom: 0; }
+  .key { grid-area: 3 / 1; position: relative; max-width: none; margin: 0 0 16px 36px; pointer-events: none; }
+  .key > * { pointer-events: auto; }
+  .key p { max-width: 490px; }
+  /* Further down the land reaches further west. */
+  .key .none { max-width: 380px; }
+  /* The words in black are explained in the sea, above the credit. */
+  .key .words { position: absolute; right: 10px; bottom: 62px; width: 164px; margin: 0; font-size: 14px; line-height: 1.45; }
+}
+
+/* Where a link lands, a quiet band fades. */
+@media (prefers-reduced-motion: no-preference) {
+  :target:is(article, [data-source]) { animation: landed 2.4s ease-out; }
+  @keyframes landed { from { background: var(--land); } to { background: transparent; } }
+}
+
+@media print { .bar { position: static; } }
