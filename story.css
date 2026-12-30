@@ -135,7 +135,7 @@ SOFTWARE.
     --edge: 20px; --foot: 24px; --headline: 19px; --say: 14px; --small: 13px;
   }
 }
-@media (orientation: landscape) and (min-height: 600px) {
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px) {
   :root { --bar: 56px; --edge: 40px; --foot: 56px; --headline: 34px; --say: 19px; --small: 15px; --credit: 13px; }
 }
 
@@ -260,8 +260,8 @@ html:not(.js) button { display: none; }
 @media (orientation: landscape) {
   :is(#nuoc, #lang, [data-s="nuoc"], [data-s="lang"]) h2 { font-size: min(15.5vw, 0.34 * var(--page-h)); }
 }
-@media (orientation: landscape) and (max-height: 599px) { .meaning { font-size: 20px; } .saying { font-size: 17px; } }
-@media (orientation: landscape) and (min-height: 600px), (orientation: portrait) and (min-width: 600px) { .meaning { font-size: 32px; } .saying { font-size: 26px; } }
+@media (orientation: landscape) and (max-height: 599px), (orientation: landscape) and (max-width: 999px) { .meaning { font-size: 20px; } .saying { font-size: 17px; } }
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px), (orientation: portrait) and (min-width: 600px) { .meaning { font-size: 32px; } .saying { font-size: 26px; } }
 
 /* A picture page: the drawing keeps to its box, which the land and the sea run out of. */
 .picture { position: absolute; top: 0; height: calc(100% - var(--foot)); width: 100%; overflow: visible; }
@@ -310,6 +310,11 @@ html:not(.js) button { display: none; }
 @media (orientation: portrait) and (max-width: 599px) { :is(#turn, [data-s="turn"]) { --say: 16px; } :is(#turn, [data-s="turn"]) .say { line-height: 1.42; } }
 .picture .who { fill: #ffffff; font-weight: 600; font-size: var(--who); translate: 0 0.35em; } /* the size in units of the drawing */
 .picture .who.two { translate: 0 -0.275em; }
+@supports (font-size: calc(1px * tan(atan2(1px, 1px)))) { /* 14 px or more on the screen: the drawing is 440 units high and a page of it 300 wide */
+  :is(#turn, [data-s="turn"]) { --drawn: min(var(--page-h) - var(--top) - var(--under), var(--wide) * 440 / 300); --wide: 100vw; }
+  .picture .who { font-size: max(var(--who), 14.1px / tan(atan2(var(--drawn), 440px))); }
+  @media (orientation: landscape) { :is(#turn, [data-s="turn"]) { --wide: min(50vw, 1.1 * var(--page-h)); } }
+}
 @media (orientation: portrait) { .picture .who.row { display: none; } }
 @media (orientation: landscape) { .picture .who.two { display: none; } }
 .origin { text-wrap: wrap; font-size: var(--credit); line-height: 1.45; margin: 0; color: var(--quiet); }
@@ -328,7 +333,7 @@ html:not(.js) button { display: none; }
   :is(#turn, [data-s="turn"]) .origin { margin-top: 4px; }
   :is(#turn, [data-s="turn"]) h2 { top: 6px; font-size: min(var(--headline), (min(50vw, 1.1 * var(--page-h)) - 2 * var(--edge)) / 18.2); } /* two lines */
 }
-@media (orientation: landscape) and (min-height: 600px) {
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px) {
   :is(#turn, [data-s="turn"]) { --top: 118px; --under: 122px; --who: calc(14px + 0.035 * max(0px, 800px - 100vh)); }
   :is(#turn, [data-s="turn"]) h2 { top: 20px; }
   :is(#turn, [data-s="turn"]) .right .foot { right: var(--edge); bottom: 14px; }
@@ -356,7 +361,7 @@ html:not(.js) button { display: none; }
 /* On a phone a number is wide for its shoulder: it stands a little further down the slope, or the light line
    around it would cut a notch into the ribbon. */
 @media (max-width: 599px) { .peak.by { translate: 7px; } .peak.near { translate: 2px; } }
-@media (orientation: landscape) and (max-height: 599px) { .peak.by { translate: 15px; } .peak.near { translate: 1px -3px; } } /* before the line of a city */
+@media (orientation: landscape) and (max-height: 599px), (orientation: landscape) and (max-width: 999px) { .peak.by { translate: 15px; } .peak.near { translate: 1px -3px; } } /* before the line of a city */
 .picture .city { font-weight: 600; font-size: var(--city); fill: var(--quiet); text-anchor: middle; }
 .picture .city.end { text-anchor: end; }
 .picture .city.start { text-anchor: start; }
@@ -379,8 +384,8 @@ html:not(.js) button { display: none; }
   :is(#north-south, [data-s="north-south"]) h2 { font-size: min(var(--headline), (var(--pw) - 2 * var(--edge)) / 17.6); } /* one line */
   :is(#north-south, [data-s="north-south"]) .right .foot { top: 36px; bottom: 6px; }
 }
-@media (orientation: landscape) and (max-height: 599px) { :is(#north-south, [data-s="north-south"]) .say { line-height: 1.35; } }
-@media (orientation: landscape) and (min-height: 600px) {
+@media (orientation: landscape) and (max-height: 599px), (orientation: landscape) and (max-width: 999px) { :is(#north-south, [data-s="north-south"]) .say { line-height: 1.35; } }
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px) {
   :is(#north-south, [data-s="north-south"]) { --top: 140px; --under: 46px; --axis: 46px; --city: 15px; }
   :is(#north-south, [data-s="north-south"]) .left .opening { top: 16px; }
   :is(#north-south, [data-s="north-south"]) .opening .say { margin-top: 4px; }
@@ -434,15 +439,15 @@ html:not(.js) button { display: none; }
   :is(#nine, [data-s="nine"]) .left .foot:not(.beside) { bottom: 18px; left: auto; }
   :is(#nine, [data-s="nine"]) .legend { top: calc(var(--top) + var(--cell)); left: calc(var(--edge) + var(--wide) + var(--between) + 8px); height: var(--cell); display: flex; flex-direction: column; justify-content: center; }
 }
-@media (orientation: landscape) and (min-height: 600px) {
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px) {
   :is(#nine, [data-s="nine"]) { --top: 20px; --under: 60px; --isles: 72px; }
   :is(#nine, [data-s="nine"]) .key + .key { margin-top: 12px; }
 }
-@media (orientation: landscape) and (max-height: 599px) {
+@media (orientation: landscape) and (max-height: 599px), (orientation: landscape) and (max-width: 999px) {
   :is(#nine, [data-s="nine"]) .right .foot:not(.legend) { bottom: 6px; }
   :is(#nine, [data-s="nine"]) .steps { gap: 0 6px; } :is(#nine, [data-s="nine"]) .steps span { gap: 4px; } :is(#nine, [data-s="nine"]) .key { line-height: 1.4; }
 }
-@media (orientation: landscape) and (max-height: 599px) and (max-width: 759px) {
+@media (orientation: landscape) and (max-width: 759px), (orientation: landscape) and (max-height: 389px) {
   :is(#nine, [data-s="nine"]) { --isles: 30px; }
   :is(#nine, [data-s="nine"]) .key, :is(#nine, [data-s="nine"]) .notes summary { font-size: 12px; }
   :is(#nine, [data-s="nine"]) .key { line-height: 1.34; } :is(#nine, [data-s="nine"]) .key + .key { margin-top: 2px; }
@@ -475,8 +480,8 @@ html:not(.js) button { display: none; }
   :is(#plei-kon, [data-s="plei-kon"]) .left .foot { width: max(var(--aside), 190px); }
   :is(#plei-kon, [data-s="plei-kon"]) .right .foot { width: max(var(--aside), 170px); }
 }
-@media (orientation: landscape) and (min-height: 600px) { :is(#plei-kon, [data-s="plei-kon"]) { --foot: 56px; } }
-@media (orientation: landscape) and (min-height: 600px) and (max-aspect-ratio: 3/2) { :is(#plei-kon, [data-s="plei-kon"]) { --foot: 150px; } } /* narrow pages: room for the text beside the land */
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px) { :is(#plei-kon, [data-s="plei-kon"]) { --foot: 56px; } }
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px) and (max-aspect-ratio: 3/2) { :is(#plei-kon, [data-s="plei-kon"]) { --foot: 150px; } } /* narrow pages: room for the text beside the land */
 @media (orientation: portrait) and (max-width: 380px) { :is(#plei-kon, [data-s="plei-kon"]) { --say: 15px; } }
 
 /* Buôn Ea: one name over the fold on two bands of colour, and under them the land. The box of the picture is
@@ -497,11 +502,11 @@ html:not(.js) button { display: none; }
 .villages { display: none; fill: var(--ink); text-anchor: middle; }
 :is(#buon-ea, [data-s="buon-ea"]) .villages text { font-weight: 700; }
 .villages[data-size="7.5"] { display: inline; } /* the smallest boxes, and browsers without containers */
-@container (min-height: 234px) { .villages[data-size="7.5"] { display: none; } .villages[data-size="5.8"] { display: inline; } }
-@container (min-height: 295px) { .villages[data-size="5.8"] { display: none; } .villages[data-size="4.6"] { display: inline; } }
-@container (min-height: 357px) { .villages[data-size="4.6"] { display: none; } .villages[data-size="3.8"] { display: inline; } }
-@container (min-height: 452px) { .villages[data-size="3.8"] { display: none; } .villages[data-size="3"] { display: inline; } }
-@container (min-height: 565px) { .villages[data-size="3"] { display: none; } .villages[data-size="2.4"] { display: inline; } }
+@container (min-height: 234px) and (min-width: 160px) { .villages[data-size="7.5"] { display: none; } .villages[data-size="5.8"] { display: inline; } }
+@container (min-height: 295px) and (min-width: 201px) { .villages[data-size="5.8"] { display: none; } .villages[data-size="4.6"] { display: inline; } }
+@container (min-height: 357px) and (min-width: 244px) { .villages[data-size="4.6"] { display: none; } .villages[data-size="3.8"] { display: inline; } }
+@container (min-height: 452px) and (min-width: 308px) { .villages[data-size="3.8"] { display: none; } .villages[data-size="3"] { display: inline; } }
+@container (min-height: 565px) and (min-width: 385px) { .villages[data-size="3"] { display: none; } .villages[data-size="2.4"] { display: inline; } }
 @media (orientation: portrait) { :is(#buon-ea, [data-s="buon-ea"]) .left .foot { bottom: 46px; } }
 @media (orientation: landscape) {
   :is(#buon-ea, [data-s="buon-ea"]) .page .upright { display: none; }
@@ -509,8 +514,8 @@ html:not(.js) button { display: none; }
   :is(#buon-ea, [data-s="buon-ea"]) h2 { top: 5px; line-height: 1.25; font-size: min(17px, (var(--pw) - 2 * var(--edge)) / 13.6); }
   :is(#buon-ea, [data-s="buon-ea"]) .foot { right: var(--edge); left: var(--edge); width: auto; }
 }
-@media (orientation: landscape) and (max-height: 599px) { :is(#buon-ea, [data-s="buon-ea"]) .left .foot { width: 47%; right: auto; } } /* beside the lowest names */
-@media (orientation: landscape) and (min-height: 600px) {
+@media (orientation: landscape) and (max-height: 599px), (orientation: landscape) and (max-width: 999px) { :is(#buon-ea, [data-s="buon-ea"]) .left .foot { width: 47%; right: auto; } } /* beside the lowest names */
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px) {
   :is(#buon-ea, [data-s="buon-ea"]) { --top: 110px; --foot: 126px; }
   :is(#buon-ea, [data-s="buon-ea"]) h2 { top: 16px; font-size: min(var(--headline), (var(--pw) - 2 * var(--edge)) / 13.6); }
 }
@@ -585,14 +590,14 @@ h2 + [data-people] { border-top: 0; }
 @media (max-width: 599px), (max-height: 599px) { .page:has(.text) h2 > span { display: block; } }
 /* Without the script a link cannot open its entry; the browsers that can, show what is in it. */
 html:not(.js) [data-people]:target::details-content { content-visibility: visible; }
-@media (orientation: landscape) and (min-height: 600px) {
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px) {
   .page:has(.text) { --between: 3px; --big: 22px; --told: 16px; --below: 4px; }
   .page:has(.text) h2 { padding: 11px var(--edge) 7px; font-size: 22px; }
   .words .gap { line-height: 1.22; } /* so that nine entries fit */
   .back h3 { font-size: 20px; }
   .page:has(.text) .notes:not([open]) summary { padding: 9px 0; }
 }
-@media (orientation: landscape) and (max-height: 599px) {
+@media (orientation: landscape) and (max-height: 599px), (orientation: landscape) and (max-width: 999px) {
   .page:has(.text) { --between: 6px; --small: 14px; }
   .page:has(.text) h2 { position: static; padding: 6px var(--edge) 5px; font-size: 16px; }
   .page:has(.text) .text { scroll-padding-top: 0; }
@@ -626,14 +631,14 @@ li[data-source] { margin-bottom: 0.9em; overflow-wrap: anywhere; font-size: 16px
   #prev { margin-left: -8px; }
   #next { margin-right: -8px; }
 }
-@media (orientation: landscape) and (min-height: 600px) {
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px) {
   :is(#cover, [data-s="cover"]) .right { padding-top: 5vh; }
   :is(#cover, [data-s="cover"]) h1 { font-size: clamp(40px, min(5vw, 8.4svh), 72px); }
   .line { font-size: 26px; margin-top: 20px; }
 }
 
 /* A phone held sideways: a unit of the drawing is smaller than a pixel, so the small words are set larger. */
-@media (orientation: landscape) and (max-height: 599px) {
+@media (orientation: landscape) and (max-height: 599px), (orientation: landscape) and (max-width: 999px) {
   body { font-size: 16px; }
   :is(#cover, [data-s="cover"]) h1 { font-size: 40px; }
   .line { font-size: 17px; margin-top: 8px; }
@@ -647,14 +652,14 @@ li[data-source] { margin-bottom: 0.9em; overflow-wrap: anywhere; font-size: 16px
   :is(#map, [data-s="map"]) .keys { position: relative; }
   :is(#map, [data-s="map"]) .key + .key { position: absolute; top: 0; left: 104px; margin: 0; flex-wrap: nowrap; white-space: nowrap; } /* beside the shades */
 }
-@media (orientation: landscape) and (max-height: 599px) and (max-width: 759px) {
-  :is(#turn, [data-s="turn"]) .sideways { right: -12px; font-size: 12px; }
+@media (orientation: landscape) and (max-width: 759px), (orientation: landscape) and (max-height: 389px) {
+  :is(#turn, [data-s="turn"]) .sideways { right: calc(8px - var(--edge)); font-size: 12px; }
   :root { --say: 13px; --credit: 11px; }
   .right .foot { width: calc(100% - 0.31 * (var(--page-h) - var(--foot)) - var(--edge)); }
 }
 
 /* Short windows. Type keeps its smallest size; the pictures and the space between give way. */
-@media (orientation: landscape) and (max-height: 599px), (orientation: portrait) and (max-height: 700px) {
+@media (orientation: landscape) and (max-height: 599px), (orientation: landscape) and (max-width: 999px), (orientation: portrait) and (max-height: 700px) {
   :is(#map, [data-s="map"]) { --drawn: calc(var(--page-h) - var(--foot)); }
   :is(#plei-kon, [data-s="plei-kon"]) { --drawn: var(--map); }
   @supports (font-size: calc(1px * tan(atan2(1px, 1px)))) { /* the small words of the two maps, 440 units high, are 14 px or more on the screen */
@@ -718,6 +723,7 @@ li[data-source] { margin-bottom: 0.9em; overflow-wrap: anywhere; font-size: 16px
   :is(#north-south, [data-s="north-south"]) .page .say { line-height: 1.3; }
   :is(#north-south, [data-s="north-south"]) .peak.by { translate: 9px -1px; }
   :is(#north-south, [data-s="north-south"]) .left .peak.by { translate: 9px -2px; }
+  :is(#north-south, [data-s="north-south"]) .right .word:nth-of-type(5) { translate: 2.5px; } /* xóm, off the number of kon */
   :is(#north-south, [data-s="north-south"]) .right .peak.near { translate: 0 -4px; }
   :is(#north-south, [data-s="north-south"]) .left .picture .word:nth-of-type(1) { translate: 0 0.7px; } /* the hook of "bản" on the colour */
   :is(#north-south, [data-s="north-south"]) .clear { padding: 0 0.3em; }
@@ -736,23 +742,111 @@ li[data-source] { margin-bottom: 0.9em; overflow-wrap: anywhere; font-size: 16px
   :is(#plei-kon, [data-s="plei-kon"]) .key { margin-top: 3px; line-height: 1.3; }
 }
 
+/* A page of middle size. The names of the peoples have 14 px, and no more: the drawing is large, and larger names would run off the page. */
+@media (orientation: landscape) and (max-width: 999px) and (min-height: 400px), (orientation: portrait) and (max-width: 340px) and (min-height: 641px) { :is(#turn, [data-s="turn"]) { --who: 10px; } }
+
+@media (orientation: landscape) and (min-width: 760px) and (max-width: 999px) and (min-height: 600px) {
+  :is(#turn, [data-s="turn"]) { --top: 100px; --under: 110px; }
+}
+@media (orientation: landscape) and (min-width: 800px) and (max-width: 999px) and (min-height: 600px) { :root { --headline: 22px; --say: 15px; --small: 14px; --credit: 12px; } }
+
+/* A small window that is not low: its pages are narrow and high. The pictures are as high as in a low window, and
+   the text has the rest. */
+@media (orientation: landscape) and (max-width: 759px) and (min-height: 390px) {
+  :is(#turn, [data-s="turn"]) { --top: 60px; --under: 96px; }
+  :is(#turn, [data-s="turn"]) .left .foot { bottom: 42px; }
+  :is(#turn, [data-s="turn"]) .sideways { position: static; margin-top: 2px; }
+  .picture .who.two { display: inline; } .picture .who.row { display: none; } /* wide streams and little width */
+  :is(#map, [data-s="map"]) { --foot: 110px; }
+  :is(#map, [data-s="map"]) .key + .key { position: static; margin-top: 4px; }
+  :is(#north-south, [data-s="north-south"]) { --top: 84px; --under: 46px; }
+  :is(#north-south, [data-s="north-south"]) .left .number .say { font-size: 12.5px; line-height: 1.26; letter-spacing: -0.01em; }
+  :is(#north-south, [data-s="north-south"]) .right .peak.near { translate: 1px -5px; letter-spacing: -0.06em; } /* between its word and the line of a city */
+  :is(#nine, [data-s="nine"]) { --under: 66px; }
+  :is(#nine, [data-s="nine"]) .left .foot:not(.beside) { bottom: 38px; }
+  :is(#plei-kon, [data-s="plei-kon"]) { --foot: 110px; }
+  :is(#buon-ea, [data-s="buon-ea"]) { --foot: 100px; }
+}
+
+/* Pages of at most 320 px: a word and its number stand apart, and on their ribbon. The words of a page come first, then
+   the numbers, each in the order of the lanes; one that has another place in a low window is there twice. */
+@media (orientation: landscape) and (max-width: 640px) {
+  :is(#north-south, [data-s="north-south"]) .left .picture .word:nth-of-type(1) { translate: 6px 0.7px; } /* bản */
+  :is(#north-south, [data-s="north-south"]) .left .picture .peak:nth-of-type(9) { translate: 2.5px; }
+  :is(#north-south, [data-s="north-south"]) .left .picture .word:is(:nth-of-type(4), :nth-of-type(5)) { translate: -1.5px; } /* xóm */
+  :is(#north-south, [data-s="north-south"]) .left .picture .peak.by { translate: 11px -2px; }
+  :is(#north-south, [data-s="north-south"]) .left .opening .say { max-width: calc(var(--pw) - var(--edge) - 9px); }
+  :is(#north-south, [data-s="north-south"]) .left .number .say { max-width: calc(var(--pw) - var(--edge) - 14px); }
+  :is(#north-south, [data-s="north-south"]) .right .peak:is(:nth-of-type(17), :nth-of-type(18)) { translate: 1.5px -0.3px; } /* thôn */
+  :is(#north-south, [data-s="north-south"]) .right .word:nth-of-type(14) { translate: -1.5px; } /* ấp */
+  :is(#north-south, [data-s="north-south"]) .right .peak.near { translate: -0.8px -5.5px; }
+  :is(#north-south, [data-s="north-south"]) .right .peak:nth-of-type(21) { translate: 2px; }
+  :is(#north-south, [data-s="north-south"]) .credit { letter-spacing: -0.02em; }
+  .picture .city.last { translate: -6px; } .picture .city:nth-last-of-type(2) { translate: -4px; }
+}
+@media (orientation: landscape) and (max-width: 759px), (orientation: landscape) and (max-height: 330px) { .right .giant + .ink { translate: 3px; } } /* Đạ, off the fold */
+
+/* The lowest windows, and the narrowest of the low ones: a small old phone held sideways. */
+@media (orientation: landscape) and (max-height: 330px), (orientation: landscape) and (max-width: 640px) and (max-height: 389px) {
+  :root { --edge: 12px; --say: 12px; --least: 11.4px; }
+  .notes summary { font-size: 12px; }
+  :lang(en) :is(#turn, [data-s="turn"]) .sideways { letter-spacing: -0.03em; }
+  :is(#turn, [data-s="turn"]) { --top: 44px; --under: calc(var(--page-h) - 210px); } /* no higher, or the names would run off the page */
+  :is(#north-south, [data-s="north-south"]) { --top: 51px; --under: 29px; --axis: 30px; }
+  :is(#north-south, [data-s="north-south"]) .left .opening .say { line-height: 1.26; }
+  :is(#north-south, [data-s="north-south"]) h2 { font-size: min(15px, (var(--pw) - 2 * var(--edge)) / 17.6); }
+  .picture .city:not(.last) { translate: 0 -4px; } .picture .city.last { translate: -5px -4px; } .picture .city:nth-last-of-type(2) { translate: -3px -4px; }
+  :is(#north-south, [data-s="north-south"]) .right .foot { bottom: 3.5px; }
+  :is(#north-south, [data-s="north-south"]) .right .word:nth-of-type(5) { translate: 1.8px -1.5px; } /* xóm, between the number of kon and the line of a city */
+  :is(#north-south, [data-s="north-south"]) .right .peak:nth-of-type(15) { letter-spacing: -0.06em; }
+  :is(#north-south, [data-s="north-south"]) .right .peak.near { translate: -0.7px -5px; letter-spacing: -0.06em; }
+  :is(#north-south, [data-s="north-south"]) .right .peak:is(:nth-of-type(17), :nth-of-type(18)) { translate: 0.8px -0.25px; letter-spacing: -0.06em; }
+  :is(#north-south, [data-s="north-south"]) .right .word:nth-of-type(14) { translate: -1.5px; }
+  :is(#north-south, [data-s="north-south"]) .right .peak:nth-of-type(21) { translate: 2px; }
+  :is(#nine, [data-s="nine"]) { --top: 4px; --under: 62px; }
+  :is(#nine, [data-s="nine"]) .left .foot:not(.beside) { bottom: 38px; }
+  :is(#nine, [data-s="nine"]) .legend { height: auto; }
+  :is(#nine, [data-s="nine"]) .legend .key { line-height: 1.25; }
+  :is(#buon-ea, [data-s="buon-ea"]) { --top: 40px; --foot: 54px; }
+}
+
+@media (orientation: landscape) and (max-width: 640px) and (min-height: 340px) and (max-height: 389px) { /* the key under the map, not beside it */
+  :is(#map, [data-s="map"]) { --foot: calc(var(--page-h) - 252px); }
+  :is(#map, [data-s="map"]) .key + .key { position: static; margin-top: 2px; }
+}
+
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 600px) and (max-height: 660px) { :is(#north-south, [data-s="north-south"]) .left .peak.by { translate: 0 -1.5px; } } /* off the edge of its ribbon */
+
+/* A small old phone held upright. */
+@media (orientation: portrait) and (max-width: 340px) { :is(#north-south, [data-s="north-south"]) .right .peak.near { translate: 1px -3px; letter-spacing: -0.06em; } :is(#north-south, [data-s="north-south"]) .credit { font-size: 11.5px; letter-spacing: -0.02em; } }
+@media (orientation: portrait) and (max-width: 340px) and (max-height: 700px) {
+  :lang(en) :is(#map, [data-s="map"]) { --foot: 194px; }
+  :is(#north-south, [data-s="north-south"]) { --say: 14px; }
+  :is(#nine, [data-s="nine"]) .legend { --isles: 30px; }
+  :is(#nine, [data-s="nine"]) .legend .key { margin-top: 5px; }
+}
+
+@media (orientation: landscape) and (min-height: 661px) and (min-width: 1001px) and (max-width: 1199px) { :is(#north-south, [data-s="north-south"]) .number .say { max-width: calc(var(--pw) - 2 * var(--edge)); } } /* on its page */
+
+@media (orientation: portrait) and (max-width: 340px) and (min-height: 621px) and (max-height: 700px) { :is(#north-south, [data-s="north-south"]) .right .peak.near { translate: 0.8px -1px; } :is(#north-south, [data-s="north-south"]) .right .word:is(:nth-of-type(8), :nth-of-type(9)) { translate: -1px; } } /* plei and its number, before the line of a city */
+
 /* Some English sentences are longer than the Vietnamese ones. On phones they are set a little smaller,
    so that they keep to the lines they have room for. */
 @media (orientation: landscape) and (min-height: 661px) and (min-width: 900px) { :lang(en) :is(#north-south, [data-s="north-south"]) .number .say { max-width: calc(var(--pw) - 2 * var(--edge)); } } /* it ends before kon begins */
 @media (orientation: portrait) and (max-width: 599px) { :lang(en) :is(#north-south, [data-s="north-south"]) .right .say { text-wrap: balance; } }
 @media (orientation: portrait) and (max-width: 599px) and (min-height: 621px) { :lang(en) :is(#north-south, [data-s="north-south"]) .right .say { font-size: 15px; } } /* lower ones have 14 px in both languages */
 @media (orientation: portrait) and (max-width: 380px) { :lang(en) :is(#north-south, [data-s="north-south"]) .right .say { font-size: 14px; } }
-@media (orientation: landscape) and (max-height: 599px) { :lang(en) :is(#nine, [data-s="nine"]) .legend { right: 8px; } }
-@media (orientation: landscape) and (max-height: 599px) and (max-width: 759px) {
+@media (orientation: landscape) and (max-height: 599px), (orientation: landscape) and (max-width: 999px) { :lang(en) :is(#nine, [data-s="nine"]) .legend { right: 8px; } }
+@media (orientation: landscape) and (max-width: 759px), (orientation: landscape) and (max-height: 389px) {
   :lang(en) :is(#nine, [data-s="nine"]) .legend { left: calc(var(--edge) + var(--wide) + var(--between)); }
   :lang(en) :is(#nine, [data-s="nine"]) .legend .key { letter-spacing: -0.02em; text-wrap: wrap; }
 }
-@media (orientation: landscape) and (max-height: 599px) and (max-width: 759px), (orientation: landscape) and (max-height: 389px) { /* a page narrower than 380 px, as one side or the other makes it */
-  :lang(en) :is(:is(#turn, [data-s="turn"]) .left, :is(#north-south, [data-s="north-south"]) .opening) .say { margin-right: -12px; letter-spacing: -0.02em;
-    font-size: clamp(12.5px, (min(50vw, 1.1 * var(--page-h)) - 28px) / 23, var(--say)); } /* two lines */
+@media (orientation: landscape) and (max-width: 759px), (orientation: landscape) and (max-height: 389px) { /* a page narrower than 380 px, as one side or the other makes it */
+  :lang(en) :is(:is(#turn, [data-s="turn"]) .left, :is(#north-south, [data-s="north-south"]) .opening) .say { margin-right: calc(8.6px - var(--edge)); letter-spacing: -0.02em;
+    font-size: clamp(var(--least, 12.5px), (min(50vw, 1.1 * var(--page-h)) - var(--edge) - 8px) / 23, var(--say)); } /* two lines */
 }
-@media (orientation: landscape) and (max-height: 360px) and (max-width: 699px) { :lang(en) :is(#nine, [data-s="nine"]) .legend .key { letter-spacing: -0.035em; } }
-@media (orientation: landscape) and (max-height: 360px) and (max-width: 699px) { :lang(vi) :is(#nine, [data-s="nine"]) .legend { left: calc(var(--edge) + var(--wide) + var(--between)); right: 8px; } :lang(vi) :is(#nine, [data-s="nine"]) .legend .key { letter-spacing: -0.02em; } } /* its key is longer since v0.3 */
+@media (orientation: landscape) and (max-height: 360px) { :lang(en) :is(#nine, [data-s="nine"]) .legend .key { letter-spacing: -0.035em; } }
+@media (orientation: landscape) and (max-height: 360px) { :lang(vi) :is(#nine, [data-s="nine"]) .legend { left: calc(var(--edge) + var(--wide) + var(--between)); right: 8px; } :lang(vi) :is(#nine, [data-s="nine"]) .legend .key { letter-spacing: -0.02em; } } /* its key is longer since v0.3 */
 
 /* The book, when the script runs: the open pages lie on the stage. The library shows and places their leaves
    and hides the others. A closed one has a place and a size for the moment in which the script scrolls it,
