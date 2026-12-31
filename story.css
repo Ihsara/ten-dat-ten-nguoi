@@ -105,6 +105,9 @@ SOFTWARE.
   --village-1: #c98ac0;
   --village-2: #a63d97;
   --village-3: #74206a;
+  /* The signs of the road, on their own four spreads. */
+  --sign: #ffcb1f;
+  --tar: #16181d;
 
   /* The book. A page held upright fills the screen under the bar. */
   --bar: 52px;
@@ -520,6 +523,51 @@ html:not(.js) button { display: none; }
   :is(#buon-ea, [data-s="buon-ea"]) h2 { top: 16px; font-size: min(var(--headline), (var(--pw) - 2 * var(--edge)) / 13.6); }
 }
 
+/* Read a sign: road yellow and ink, on these four spreads only, and no colour of a family. A right page asks
+   with a name as it stands on its sign, the next left page answers. The words are drawings, and the drawing has the
+   room that the text leaves. Two pages are dark: the title and the empty sign. */
+:is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) {
+  --pw: 100vw; --gap: 16px; --title: min(0.12 * var(--pw), 0.13 * var(--page-h)); }
+:lang(en) :is(#bien, #ea-sup, [data-s="bien"], [data-s="ea-sup"]) { --title: min(0.12 * var(--pw), 0.13 * var(--page-h), (var(--pw) - 2 * var(--edge)) / 8.4); } /* the longest line */
+:lang(vi) :is(#bien, #ea-sup, [data-s="bien"], [data-s="ea-sup"]) { --title: min(0.12 * var(--pw), 0.13 * var(--page-h), (var(--pw) - 2 * var(--edge)) / 7.9); }
+:is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .page {
+  --ground: var(--sign); --on: var(--tar); --ink: var(--on); --quiet: var(--on); --link: var(--on); --rule: var(--on);
+  display: grid; padding: var(--edge); row-gap: var(--gap);
+  background: var(--ground); border-color: var(--ground); color: var(--on); print-color-adjust: exact; }
+:is(#bien, [data-s="bien"]) .left, :is(#ea-sup, [data-s="ea-sup"]) .right { --ground: var(--tar); --on: var(--sign); align-content: center; }
+:is(#bien, #buon-krong, #krong-ana, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"]) .right { grid-template-rows: minmax(0, 1fr) auto; }
+:is(#buon-krong, #krong-ana, #ea-sup, [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .left { grid-template-rows: auto minmax(0, 1fr) auto; padding-bottom: 46px; row-gap: 0; } /* the control for the notes stands below */
+:is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .letters { width: 100%; height: 100%; min-height: 0; overflow: visible; fill: var(--tar); } /* the river runs on to the edge of the page */
+:is(#buon-krong, #krong-ana, #ea-sup, [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .left .letters { height: calc(100% - 2 * var(--gap)); margin: var(--gap) 0; }
+:is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) :is(h2, .ask) {
+  font-size: min(var(--headline), max(15px, (var(--pw) - 2 * var(--edge)) / 18.7)); } /* sideways one line */
+:is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .half { display: inline-block; } /* a line ends between the halves, and inside one only where it is too long */
+:is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .ask { margin: 0; font-weight: 800; line-height: 1.3; text-wrap: balance; }
+:is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .say { font-size: max(14px, var(--say)); }
+:is(#bien, [data-s="bien"]) .page h2, :is(#ea-sup, [data-s="ea-sup"]) .onward { margin: 0; font-size: var(--title); font-weight: 850; line-height: 1.18; }
+:is(#bien, [data-s="bien"]) .say { margin-top: calc(0.25 * var(--title)); font-size: max(14px, var(--say), 0.32 * var(--title)); }
+:is(#bien, [data-s="bien"]) .say .half { display: block; } /* a line for a sentence */
+:is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .empty-sign { position: relative; aspect-ratio: 628 / 350; border-radius: calc(0.05 * var(--pw)); background: var(--sign); }
+:is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .empty-sign::before { content: ""; position: absolute; inset: calc(0.02 * var(--pw)); border: calc(0.0125 * var(--pw)) solid var(--tar); border-radius: calc(0.034 * var(--pw)); }
+:is(#buon-krong, #krong-ana, #ea-sup, [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) :is(.notes .body, .notes[open] summary) { background: var(--ground); }
+@media (orientation: portrait) {
+  :is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) :is(h2, .ask) { font-size: min(var(--headline), (100vw - 2 * var(--edge)) / 11.6); } /* one line for a half */
+  :is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .empty-sign { aspect-ratio: 628 / 470; }
+}
+@media (orientation: landscape) {
+  :is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) { --pw: min(50vw, 1.1 * var(--page-h)); --gap: 10px; }
+  :is(#buon-krong, #krong-ana, #ea-sup, [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .page .upright { display: none; }
+}
+@media (orientation: landscape) and (min-height: 600px) and (min-width: 1000px) {
+  :is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) { --gap: 20px; }
+}
+@media (orientation: landscape) and (max-height: 599px), (orientation: landscape) and (max-width: 999px) { /* the text gives way to the name */
+  :is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) { --gap: 6px; }
+  :is(#buon-krong, #krong-ana, #ea-sup, [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .left { padding-top: 10px; padding-bottom: 42px; }
+  :is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .say { line-height: 1.35; }
+}
+@media (forced-colors: active) { :is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .letters { fill: CanvasText; } }
+
 /* Notes lie over their page while they are open. */
 .notes summary { position: absolute; z-index: 3; left: var(--edge); bottom: 8px; cursor: pointer; list-style: none;
   font-size: var(--small); line-height: 1.5; padding: 11px 0; color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; }
@@ -899,5 +947,6 @@ li[data-source] { margin-bottom: 0.9em; overflow-wrap: anywhere; font-size: 16px
   .leaf { display: block !important; position: static !important; width: auto !important; height: auto !important; transform: none !important; clip-path: none !important; }
   .page:has(.text), .text { height: auto; overflow: visible; }
   [data-people]::details-content { content-visibility: visible; }
+  :is(#bien, #buon-krong, #krong-ana, #ea-sup, [data-s="bien"], [data-s="buon-krong"], [data-s="krong-ana"], [data-s="ea-sup"]) .page { break-inside: avoid; } /* where a sheet ends inside a sign page, the rest of its name is lost */
 }
 @media print and (orientation: landscape) { .leaf:has(> .right) { grid-column: 2; } } /* a book made upright has no leaf for an empty left page */
